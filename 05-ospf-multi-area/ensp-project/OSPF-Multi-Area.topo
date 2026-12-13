@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UNICODE" ?>
+<topo version="1.3.00.100">
+    <devices>
+        <dev id="4E1BE9D6-61A2-47d0-B16F-975186B2B608" name="R1" poe="0" model="AR2220" settings="" system_mac="00-E0-FC-EB-63-1F" com_port="2000" bootmode="0" cx="592.000000" cy="205.000000" edit_left="619" edit_top="185">
+            <slot number="slot17" isMainBoard="1">
+                <interface sztype="Ethernet" interfacename="GE" count="1" />
+                <interface sztype="Ethernet" interfacename="GE" count="2" />
+            </slot>
+        </dev>
+        <dev id="6CA87317-BBE5-4b5b-BEC8-2684F9BE0D62" name="R2" poe="0" model="AR2220" settings="" system_mac="00-E0-FC-12-7A-48" com_port="2001" bootmode="0" cx="337.000000" cy="402.000000" edit_left="318" edit_top="422">
+            <slot number="slot17" isMainBoard="1">
+                <interface sztype="Ethernet" interfacename="GE" count="1" />
+                <interface sztype="Ethernet" interfacename="GE" count="2" />
+            </slot>
+        </dev>
+        <dev id="CB2F5EB1-E601-4722-B939-3D4529CC5A82" name="R3" poe="0" model="AR2220" settings="" system_mac="00-E0-FC-9E-32-6E" com_port="2002" bootmode="0" cx="834.000000" cy="394.000000" edit_left="902" edit_top="414">
+            <slot number="slot17" isMainBoard="1">
+                <interface sztype="Ethernet" interfacename="GE" count="1" />
+                <interface sztype="Ethernet" interfacename="GE" count="2" />
+            </slot>
+        </dev>
+    </devices>
+    <lines>
+        <line srcDeviceID="4E1BE9D6-61A2-47d0-B16F-975186B2B608" destDeviceID="6CA87317-BBE5-4b5b-BEC8-2684F9BE0D62">
+            <interfacePair lineName="Copper" srcIndex="1" srcBoundRectIsMoved="1" srcBoundRect_X="584.826416" srcBoundRect_Y="258.400787" srcOffset_X="-75.000000" srcOffset_Y="-6.000000" tarIndex="1" tarBoundRectIsMoved="1" tarBoundRect_X="398.173615" tarBoundRect_Y="402.599213" tarOffset_X="-35.000000" tarOffset_Y="-31.000000" />
+        </line>
+        <line srcDeviceID="4E1BE9D6-61A2-47d0-B16F-975186B2B608" destDeviceID="CB2F5EB1-E601-4722-B939-3D4529CC5A82">
+            <interfacePair lineName="Copper" srcIndex="0" srcBoundRectIsMoved="1" srcBoundRect_X="653.034119" srcBoundRect_Y="258.580383" srcOffset_X="13.000000" srcOffset_Y="-18.000000" tarIndex="0" tarBoundRectIsMoved="1" tarBoundRect_X="826.965881" tarBoundRect_Y="394.419617" tarOffset_X="1.000000" tarOffset_Y="-23.000000" />
+        </line>
+    </lines>
+    <shapes>
+        <shape type="2" filloption="1" color="33023" upleftcorner="177,129" width="460" height="392" startpt="0,0" endpt="0,0" borderStyle="0" borderWidth="1" />
+        <shape type="2" filloption="1" color="32768" upleftcorner="606,112" width="470" height="414" startpt="0,0" endpt="0,0" borderStyle="0" borderWidth="1" />
+    </shapes>
+    <txttips>
+        <txttip left="325" top="346" right="420" bottom="363" content="10.0.12.2/24" fontname="Consolas" fontstyle="0" editsize="100" txtcolor="-16777216" txtbkcolor="-7278960" charset="1" />
+        <txttip left="472" top="220" right="567" bottom="237" content="10.0.12.1/24" fontname="Consolas" fontstyle="0" editsize="100" txtcolor="-16777216" txtbkcolor="-7278960" charset="1" />
+        <txttip left="667" top="219" right="762" bottom="236" content="10.0.13.1/24" fontname="Consolas" fontstyle="0" editsize="100" txtcolor="-16777216" txtbkcolor="-7278960" charset="1" />
+        <txttip left="815" top="342" right="910" bottom="359" content="10.0.13.3/24" fontname="Consolas" fontstyle="0" editsize="100" txtcolor="-16777216" txtbkcolor="-7278960" charset="1" />
+        <txttip left="816" top="449" right="918" bottom="466" content="LB0: 10.0.1.3" fontname="Consolas" fontstyle="0" editsize="100" txtcolor="-1" txtbkcolor="-8388353" charset="1" />
+        <txttip left="311" top="461" right="413" bottom="478" content="LB0: 10.0.1.2" fontname="Consolas" fontstyle="0" editsize="100" txtcolor="-1" txtbkcolor="-8388353" charset="1" />
+        <txttip left="563" top="283" right="665" bottom="300" content="LB0: 10.0.1.1" fontname="Consolas" fontstyle="0" editsize="100" txtcolor="-1" txtbkcolor="-8388353" charset="1" />
+        <txttip left="369" top="167" right="448" bottom="194" content="Area 0" fontname="Consolas" fontstyle="0" editsize="160" txtcolor="-1" txtbkcolor="-32768" charset="1" />
+        <txttip left="798" top="163" right="877" bottom="190" content="Area 1" fontname="Consolas" fontstyle="0" editsize="160" txtcolor="-1" txtbkcolor="-16744448" charset="1" />
+    </txttips>
+</topo>

@@ -1,0 +1,27 @@
+#
+system-view
+sysname R2
+#
+undo info-center enable
+#
+interface GigabitEthernet0/0/1
+ ip address 10.0.12.2 255.255.255.0
+quit
+#
+interface LoopBack0
+ ip address 10.0.1.2 255.255.255.255
+quit
+#
+router id 2.2.2.2
+#
+ospf 1
+ area 0.0.0.0
+  authentication-mode md5 1 cipher Huawei
+  network 10.0.12.2 0.0.0.0
+  network 10.0.1.2 0.0.0.0
+ quit
+quit
+#
+return
+save
+#
