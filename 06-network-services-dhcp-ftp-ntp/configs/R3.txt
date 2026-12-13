@@ -1,0 +1,15 @@
+#
+system-view
+sysname R3
+#
+undo info-center enable
+#
+interface GigabitEthernet0/0/2
+ ip address 10.0.23.3 255.255.255.0
+quit
+#
+ntp-service unicast-server 10.0.23.2
+#
+return
+save
+#

@@ -1,0 +1,40 @@
+#
+system-view
+sysname R2
+#
+undo info-center enable
+#
+ftp server enable
+#
+aaa
+ local-user ftpuser password cipher Huawei
+ local-user ftpuser service-type ftp
+ local-user ftpuser privilege level 15
+ local-user ftpuser ftp-directory flash:
+quit
+#
+dhcp enable
+#
+ip pool LAN1-POOL
+ network 192.168.1.0 mask 255.255.255.0
+ gateway-list 192.168.1.1
+ dns-list 8.8.8.8
+ lease day 1 hour 0
+quit
+#
+interface GigabitEthernet0/0/1
+ ip address 10.0.12.2 255.255.255.0
+ dhcp select global
+quit
+#
+interface GigabitEthernet0/0/2
+ ip address 10.0.23.2 255.255.255.0
+quit
+#
+ip route-static 192.168.1.0 255.255.255.0 10.0.12.1
+#
+ntp-service refclock-master 1
+#
+return
+save
+#

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UNICODE" ?>
+<topo version="1.3.00.100">
+    <devices>
+        <dev id="E25D29B9-0D9E-4857-998E-8E5FBBD26A2A" name="R3" poe="0" model="AR2220" settings="" system_mac="00-E0-FC-0F-47-5D" com_port="2002" bootmode="0" cx="716.000000" cy="129.000000" edit_left="793" edit_top="139">
+            <slot number="slot17" isMainBoard="1">
+                <interface sztype="Ethernet" interfacename="GE" count="1" />
+                <interface sztype="Ethernet" interfacename="GE" count="2" />
+            </slot>
+        </dev>
+        <dev id="BB99601B-C2CF-4602-9E52-3FD4D015764F" name="R1" poe="0" model="AR2220" settings="" system_mac="00-E0-FC-35-20-23" com_port="2000" bootmode="0" cx="319.000000" cy="137.000000" edit_left="298" edit_top="145">
+            <slot number="slot17" isMainBoard="1">
+                <interface sztype="Ethernet" interfacename="GE" count="1" />
+                <interface sztype="Ethernet" interfacename="GE" count="2" />
+            </slot>
+        </dev>
+        <dev id="35163CB0-D5C7-4bb2-AD3E-40EA5384FB18" name="R2" poe="0" model="AR2220" settings="" system_mac="00-E0-FC-8A-18-44" com_port="2001" bootmode="0" cx="515.000000" cy="62.000000" edit_left="543" edit_top="36">
+            <slot number="slot17" isMainBoard="1">
+                <interface sztype="Ethernet" interfacename="GE" count="1" />
+                <interface sztype="Ethernet" interfacename="GE" count="2" />
+            </slot>
+        </dev>
+        <dev id="A1BD5363-2CF3-4d20-9361-AB3B6C660DF1" name="PC1" poe="0" model="PC" settings=" -simpc_hostname PC1  -simpc_ip 192.168.1.254  -simpc_mask 255.255.255.0  -simpc_gateway 192.168.1.1  -simpc_mac 54-89-98-BF-75-CB  -simpc_mc_dstip 0.0.0.0  -simpc_mc_dstmac 00-00-00-00-00-00  -simpc_dns1 8.8.8.8  -simpc_dns2 0.0.0.0  -simpc_ipv6 ::  -simpc_prefix 128  -simpc_gatewayv6 ::  -simpc_dhcp_state 1  -simpc_dhcpv6_state 0  -simpc_dns_auto_state 1  -simpc_igmp_version 1  -simpc_group_ip_start 0.0.0.0  -simpc_src_ip_start 0.0.0.0  -simpc_group_num 0  -simpc_group_step 0  -simpc_src_num 0  -simpc_src_step 0  -simpc_type MODE_IS_INCLUDE " system_mac="54-89-98-BF-75-CB" com_port="0" bootmode="0" cx="235.000000" cy="408.000000" edit_left="262" edit_top="462">
+            <slot number="slot17" isMainBoard="1">
+                <interface sztype="Ethernet" interfacename="Ethernet" count="1" />
+            </slot>
+        </dev>
+        <dev id="7674E5FB-0A20-4866-AE27-C46DFFEFEB93" name="PC2" poe="0" model="PC" settings=" -simpc_ip 0.0.0.0  -simpc_mask 0.0.0.0  -simpc_gateway 0.0.0.0  -simpc_mac 54-89-98-FF-61-63  -simpc_mc_dstip 0.0.0.0  -simpc_mc_dstmac 00-00-00-00-00-00  -simpc_dns1 0.0.0.0  -simpc_dns2 0.0.0.0  -simpc_ipv6 ::  -simpc_prefix 128  -simpc_gatewayv6 ::  -simpc_dhcp_state 0  -simpc_dhcpv6_state 0  -simpc_dns_auto_state 0  -simpc_igmp_version 1  -simpc_group_ip_start 0.0.0.0  -simpc_src_ip_start 0.0.0.0  -simpc_group_num 0  -simpc_group_step 0  -simpc_src_num 0  -simpc_src_step 0  -simpc_type MODE_IS_INCLUDE " system_mac="54-89-98-FF-61-63" com_port="0" bootmode="0" cx="379.669434" cy="402.049561" edit_left="408" edit_top="468">
+            <slot number="slot17" isMainBoard="1">
+                <interface sztype="Ethernet" interfacename="Ethernet" count="1" />
+            </slot>
+        </dev>
+        <dev id="AE885687-0C14-4ce7-9284-CD91189FB62E" name="S1" poe="0" model="S5700" settings="" system_mac="4C-1F-CC-12-6F-C6" com_port="2003" bootmode="0" cx="321.000000" cy="290.000000" edit_left="298" edit_top="305">
+            <slot number="slot17" isMainBoard="1">
+                <interface sztype="Ethernet" interfacename="GE" count="24" />
+            </slot>
+        </dev>
+    </devices>
+    <lines>
+        <line srcDeviceID="BB99601B-C2CF-4602-9E52-3FD4D015764F" destDeviceID="35163CB0-D5C7-4bb2-AD3E-40EA5384FB18">
+            <interfacePair lineName="Copper" srcIndex="2" srcBoundRectIsMoved="1" srcBoundRect_X="386.331848" srcBoundRect_Y="148.566895" srcOffset_X="-31.000000" srcOffset_Y="-23.000000" tarIndex="1" tarBoundRectIsMoved="1" tarBoundRect_X="501.668152" tarBoundRect_Y="104.433098" tarOffset_X="-54.000000" tarOffset_Y="-13.000000" />
+        </line>
+        <line srcDeviceID="35163CB0-D5C7-4bb2-AD3E-40EA5384FB18" destDeviceID="E25D29B9-0D9E-4857-998E-8E5FBBD26A2A">
+            <interfacePair lineName="Copper" srcIndex="2" srcBoundRectIsMoved="1" srcBoundRect_X="582.967712" srcBoundRect_Y="102.655907" srcOffset_X="-9.000000" srcOffset_Y="-20.000000" tarIndex="2" tarBoundRectIsMoved="1" tarBoundRect_X="702.032288" tarBoundRect_Y="142.344101" tarOffset_X="-22.000000" tarOffset_Y="-25.000000" />
+        </line>
+        <line srcDeviceID="BB99601B-C2CF-4602-9E52-3FD4D015764F" destDeviceID="AE885687-0C14-4ce7-9284-CD91189FB62E">
+            <interfacePair lineName="Copper" srcIndex="1" srcBoundRectIsMoved="1" srcBoundRect_X="346.564453" srcBoundRect_Y="207.180084" srcOffset_X="-52.000000" srcOffset_Y="1.000000" tarIndex="0" tarBoundRectIsMoved="1" tarBoundRect_X="347.435547" tarBoundRect_Y="273.819916" tarOffset_X="-52.000000" tarOffset_Y="-1.000000" />
+        </line>
+        <line srcDeviceID="AE885687-0C14-4ce7-9284-CD91189FB62E" destDeviceID="A1BD5363-2CF3-4d20-9361-AB3B6C660DF1">
+            <interfacePair lineName="Copper" srcIndex="1" srcBoundRectIsMoved="1" srcBoundRect_X="322.565369" srcBoundRect_Y="351.898682" srcOffset_X="-68.000000" srcOffset_Y="-9.000000" tarIndex="0" tarBoundRectIsMoved="1" tarBoundRect_X="287.434631" tarBoundRect_Y="400.101318" tarOffset_X="-80.000000" tarOffset_Y="-18.000000" />
+        </line>
+        <line srcDeviceID="AE885687-0C14-4ce7-9284-CD91189FB62E" destDeviceID="7674E5FB-0A20-4866-AE27-C46DFFEFEB93">
+            <interfacePair lineName="Copper" srcIndex="2" srcBoundRectIsMoved="1" srcBoundRect_X="367.858246" srcBoundRect_Y="355.346954" srcOffset_X="24.000000" srcOffset_Y="-4.000000" tarIndex="0" tarBoundRectIsMoved="1" tarBoundRect_X="386.141754" tarBoundRect_Y="390.653046" tarOffset_X="16.000000" tarOffset_Y="-5.000000" />
+        </line>
+    </lines>
+    <shapes />
+    <txttips>
+        <txttip left="336" top="53" right="421" bottom="68" content="10.0.12.0/24" fontname="Consolas" fontstyle="0" editsize="90" txtcolor="-16777216" txtbkcolor="-7278960" charset="1" />
+        <txttip left="492" top="76" right="507" bottom="89" content=".2" fontname="Consolas" fontstyle="0" editsize="80" txtcolor="-16777216" txtbkcolor="-7278960" charset="1" />
+        <txttip left="656" top="51" right="741" bottom="66" content="10.0.23.0/24" fontname="Consolas" fontstyle="0" editsize="90" txtcolor="-16777216" txtbkcolor="-7278960" charset="1" />
+        <txttip left="589" top="62" right="604" bottom="75" content=".2" fontname="Consolas" fontstyle="0" editsize="80" txtcolor="-16777216" txtbkcolor="-7278960" charset="1" />
+        <txttip left="371" top="109" right="386" bottom="122" content=".1" fontname="Consolas" fontstyle="0" editsize="80" txtcolor="-16777216" txtbkcolor="-7278960" charset="1" />
+        <txttip left="163" top="231" right="262" bottom="246" content="192.168.1.0/24" fontname="Consolas" fontstyle="0" editsize="90" txtcolor="-16777216" txtbkcolor="-7278960" charset="1" />
+        <txttip left="312" top="192" right="327" bottom="205" content=".1" fontname="Consolas" fontstyle="0" editsize="80" txtcolor="-16777216" txtbkcolor="-7278960" charset="1" />
+        <txttip left="699" top="101" right="714" bottom="114" content=".3" fontname="Consolas" fontstyle="0" editsize="80" txtcolor="-16777216" txtbkcolor="-7278960" charset="1" />
+    </txttips>
+</topo>
