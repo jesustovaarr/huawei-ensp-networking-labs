@@ -306,7 +306,7 @@ Probamos la conectividad entre la LoopBack0 de R1 y la LoopBack0 de R2:
   * [Configuración Router R2](./configs/R2.txt)
   * [Configuración Router R3](./configs/R3.txt)
 * **Proyecto eNSP:**
-  * [Topología del Laboratorio](./ensp-project/IP-Routing-Basics.topo)
+  * [Topología](./ensp-project/IP-Routing-Basics.topo)
 
 ---
 

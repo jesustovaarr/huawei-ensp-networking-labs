@@ -242,7 +242,8 @@ Consulta la sesión para observar la traducción del destino:
   * [Configuración Router R1](./configs/R1.txt)
   * [Configuración Router R2](./configs/R2.txt)
   * [Configuración Router R3](./configs/R3.txt)
-* **Topología:** [Diagrama de red](./images/01-topology.png)
+* **Proyecto eNSP:**
+  * [Topología](./ensp-project/NAT.topo)
 
 ---
 

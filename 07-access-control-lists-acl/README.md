@@ -304,8 +304,8 @@ Podemos concluir que mientras la ACL este vacía, el comportamiento será un Per
   * [Configuración Router R1](./configs/R1.txt)
   * [Configuración Router R2](./configs/R2.txt)
   * [Configuración Router R3](./configs/R3.txt)
-* **Topología:** [Diagrama de red](./images/01-topology.png)
-* **Proyecto eNSP:** [Archivo de topología (.topo)](./ensp-project/ACL.topo)
+* **Proyecto eNSP:**
+  * [Topología](./ensp-project/ACL.topo)
 
 ---
 
