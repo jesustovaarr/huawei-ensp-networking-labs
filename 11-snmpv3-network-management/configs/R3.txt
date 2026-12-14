@@ -1,0 +1,33 @@
+#
+system-view
+sysname R3
+#
+interface GigabitEthernet0/0/1
+ ip address 40.40.40.3 255.255.255.0
+quit
+#
+interface GigabitEthernet0/0/2
+ ip address 30.30.30.3 255.255.255.0
+quit
+#
+ospf 1
+ area 0.0.0.0
+  network 40.40.40.0 0.0.0.255
+  network 30.30.30.0 0.0.0.255
+ quit
+quit
+#
+snmp-agent
+snmp-agent sys-info version v3
+snmp-agent mib-view system-view include 1.3.6.1.2.1.1
+snmp-agent group v3 GrupoR3 privacy read-view system-view write-view system-view notify-view system-view
+snmp-agent usm-user v3 AdminR3 GrupoR3
+snmp-agent usm-user v3 AdminR3 GrupoR3 authentication-mode sha HCIA@Datacom123 privacy-mode aes128 HCIA@Datacom123
+snmp-agent target-host trap-paramsname R3trap v3 securityname AdminR3 privacy
+snmp-agent target-host trap-hostname R3nms address 30.30.30.254 trap-paramsname R3trap
+snmp-agent trap source GigabitEthernet0/0/2
+snmp-agent trap enable
+#
+return
+save
+#

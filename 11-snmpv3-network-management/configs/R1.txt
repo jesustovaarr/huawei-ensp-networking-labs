@@ -1,0 +1,31 @@
+#
+system-view
+sysname R1
+#
+interface GigabitEthernet0/0/0
+ ip address 20.20.20.1 255.255.255.0
+quit
+#
+interface GigabitEthernet0/0/2
+ ip address 30.30.30.1 255.255.255.0
+quit
+#
+ospf 1
+ area 0.0.0.0
+  network 20.20.20.0 0.0.0.255
+  network 30.30.30.0 0.0.0.255
+ quit
+quit
+#
+snmp-agent
+snmp-agent sys-info version v1
+snmp-agent community read jesusread
+snmp-agent community write jesuswrite
+snmp-agent trap enable
+snmp-agent target-host trap-paramsname R1trap v1 securityname jesusread
+snmp-agent target-host trap-hostname R1nms address 20.20.20.254 udp-port 162 trap-paramsname R1trap
+snmp-agent trap source GigabitEthernet0/0/0
+#
+return
+save
+#
