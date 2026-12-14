@@ -1,0 +1,31 @@
+#
+system-view
+sysname R1
+#
+undo info-center enable
+#
+aaa
+ local-user huawei password cipher huawei123
+ local-user huawei service-type ppp
+quit
+#
+interface GigabitEthernet0/0/0
+ ip address 192.168.10.254 255.255.255.0
+quit
+#
+interface Serial4/0/0
+ link-protocol ppp
+ ppp authentication-mode chap
+ ip address 10.10.10.1 255.255.255.252
+quit
+#
+ospf 1
+ area 0.0.0.0
+  network 192.168.10.0 0.0.0.255
+  network 10.10.10.0 0.0.0.3
+ quit
+quit
+#
+return
+save
+#

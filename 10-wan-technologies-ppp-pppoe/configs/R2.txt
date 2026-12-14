@@ -1,0 +1,48 @@
+#
+system-view
+sysname R2
+#
+undo info-center enable
+#
+ip pool pppoe_pool
+ network 10.10.20.0 mask 255.255.255.252
+ gateway-list 10.10.20.1
+quit
+#
+aaa
+ local-user pppoe password cipher jueves
+ local-user pppoe service-type ppp
+quit
+#
+interface Virtual-Template1
+ ppp authentication-mode chap
+ remote address pool pppoe_pool
+ ip address 10.10.20.1 255.255.255.252
+quit
+#
+interface GigabitEthernet0/0/0
+ pppoe-server bind virtual-template 1
+quit
+#
+interface GigabitEthernet0/0/1
+ ip address 192.168.20.254 255.255.255.0
+quit
+#
+interface Serial4/0/0
+ link-protocol ppp
+ ppp chap user huawei
+ ppp chap password cipher huawei123
+ ip address 10.10.10.2 255.255.255.252
+quit
+#
+ospf 1
+ area 0.0.0.0
+  network 192.168.20.0 0.0.0.255
+  network 10.10.10.0 0.0.0.3
+  network 10.10.20.0 0.0.0.3
+ quit
+quit
+#
+return
+save
+#

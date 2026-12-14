@@ -1,0 +1,32 @@
+#
+system-view
+sysname R3
+#
+undo info-center enable
+#
+interface Dialer1
+ ppp chap user pppoe
+ ppp chap password cipher jueves
+ ip address ppp-negotiate
+ dialer user pppoe
+ dialer bundle 1
+quit
+#
+interface GigabitEthernet0/0/0
+ pppoe-client dial-bundle-number 1
+quit
+#
+interface GigabitEthernet0/0/1
+ ip address 192.168.30.254 255.255.255.0
+quit
+#
+ospf 1
+ area 0.0.0.0
+  network 192.168.30.0 0.0.0.255
+  network 10.10.20.0 0.0.0.3
+ quit
+quit
+#
+return
+save
+#
