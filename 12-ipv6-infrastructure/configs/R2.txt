@@ -1,0 +1,41 @@
+#
+system-view
+sysname R2
+#
+undo info-center enable
+#
+ipv6
+#
+dhcp enable
+#
+dhcpv6 pool pool1
+ address prefix 2000:0023::/64
+ dns-server 2000:0023::2
+quit
+#
+ospfv3 1
+ router-id 2.2.2.2
+quit
+#
+interface GigabitEthernet0/0/1
+ ipv6 enable
+ ipv6 address 2000:0012::2 64
+ ipv6 address auto link-local
+ undo ipv6 nd ra halt
+ ospfv3 1 area 0.0.0.0
+quit
+#
+interface GigabitEthernet0/0/2
+ ipv6 enable
+ ipv6 address 2000:0023::2 64
+ ipv6 address auto link-local
+ undo ipv6 nd ra halt
+ ipv6 nd autoconfig managed-address-flag
+ ipv6 nd autoconfig other-flag
+ dhcpv6 server pool1
+ ospfv3 1 area 0.0.0.0
+quit
+#
+return
+save
+#

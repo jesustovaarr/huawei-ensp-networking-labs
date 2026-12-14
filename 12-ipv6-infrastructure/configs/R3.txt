@@ -1,0 +1,31 @@
+#
+system-view
+sysname R3
+#
+undo info-center enable
+#
+ipv6
+#
+dhcp enable
+#
+ospfv3 1
+ router-id 3.3.3.3
+quit
+#
+interface GigabitEthernet0/0/2
+ ipv6 enable
+ ipv6 address auto link-local
+ ipv6 address auto dhcp
+ ipv6 address auto global default
+ ospfv3 1 area 0.0.0.0
+quit
+#
+interface LoopBack1
+ ipv6 enable
+ ipv6 address 2001:DB8:FFFF::53 128
+ ospfv3 1 area 0.0.0.0
+quit
+#
+return
+save
+#
