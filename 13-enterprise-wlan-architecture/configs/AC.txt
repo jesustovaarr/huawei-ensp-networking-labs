@@ -1,0 +1,62 @@
+#
+system-view
+sysname AC
+#
+undo info-center enable
+#
+vlan batch 100 101
+#
+dhcp enable
+#
+ip pool ap
+ network 192.168.100.0 mask 255.255.255.0
+ gateway-list 192.168.100.254
+quit
+#
+interface Vlanif100
+ ip address 192.168.100.254 255.255.255.0
+ dhcp select global
+quit
+#
+interface GigabitEthernet0/0/1
+ port link-type trunk
+ port trunk allow-pass vlan 100 101
+quit
+#
+capwap source interface Vlanif100
+#
+wlan
+ regulatory-domain-profile name default
+  country-code cn
+ quit
+ ap-group name ap-group1
+  regulatory-domain-profile default
+ quit
+ security-profile name HCIA-WLAN
+  security wpa-wpa2 psk pass-phrase HCIA-Datacom aes
+ quit
+ ssid-profile name HCIA-WLAN
+  ssid HCIA-WLAN
+ quit
+ vap-profile name HCIA-WLAN
+  forward-mode direct-forward
+  service-vlan vlan-id 101
+  security-profile HCIA-WLAN
+  ssid-profile HCIA-WLAN
+ quit
+ ap-group name ap-group1
+  vap-profile HCIA-WLAN wlan 1 radio all
+ quit
+ ap auth-mode mac-auth
+ # Registrar AP1 y AP2 con las MACs reales
+ # ap-id 0 ap-mac xxxx-xxxx-xxxx
+ #  ap-name ap1
+ #  ap-group ap-group1
+ # ap-id 1 ap-mac xxxx-xxxx-xxxx
+ #  ap-name ap2
+ #  ap-group ap-group1
+quit
+#
+return
+save
+#
