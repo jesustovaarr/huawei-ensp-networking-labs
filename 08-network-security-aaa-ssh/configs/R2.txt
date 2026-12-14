@@ -1,0 +1,61 @@
+#
+system-view
+sysname R2
+#
+interface GigabitEthernet0/0/0
+ ip address 10.0.0.2 255.255.255.0
+ undo shutdown
+quit
+#
+rsa local-key-pair create
+#
+aaa
+ authentication-scheme authen-local
+  authentication-mode local
+ quit
+ authorization-scheme author-local
+  authorization-mode local
+ quit
+ domain it.corp
+  authentication-scheme authen-local
+  authorization-scheme author-local
+ quit
+ domain rrhh.corp
+  authentication-scheme authen-local
+  authorization-scheme author-local
+ quit
+ domain default
+  authentication-scheme authen-local
+  authorization-scheme author-local
+  state active
+ quit
+ local-user admin@it.corp password cipher admin
+ local-user admin@it.corp service-type telnet
+ local-user admin@it.corp privilege level 15
+ local-user tecnico@it.corp password cipher tecnico
+ local-user tecnico@it.corp service-type telnet
+ local-user tecnico@it.corp privilege level 3
+ local-user maria@rrhh.corp password cipher maria
+ local-user maria@rrhh.corp service-type telnet
+ local-user maria@rrhh.corp privilege level 1
+ local-user juan@rrhh.corp password cipher juan
+ local-user juan@rrhh.corp service-type telnet
+ local-user juan@rrhh.corp privilege level 0
+ local-user usuariossh password cipher ssh
+ local-user usuariossh service-type ssh
+ local-user usuariossh privilege level 3
+quit
+#
+telnet server enable
+stelnet server enable
+ssh user usuariossh authentication-type password
+#
+user-interface vty 0 4
+ authentication-mode aaa
+ user privilege level 15
+ protocol inbound ssh
+quit
+#
+return
+save
+#

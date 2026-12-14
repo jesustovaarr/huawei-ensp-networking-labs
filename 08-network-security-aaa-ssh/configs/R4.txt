@@ -1,0 +1,46 @@
+#
+system-view
+sysname R4
+#
+interface GigabitEthernet0/0/0
+ ip address 10.0.0.4 255.255.255.0
+ undo shutdown
+quit
+#
+radius-server template RADIUS-SRV
+ radius-server authentication 10.0.0.99 1812
+ radius-server accounting 10.0.0.99 1813
+ radius-server shared-key cipher radius
+quit
+#
+aaa
+ authentication-scheme authen-fallback
+  authentication-mode radius local
+ quit
+ authorization-scheme author-local
+  authorization-mode local
+ quit
+ domain corp.net
+  authentication-scheme authen-fallback
+  authorization-scheme author-local
+  radius-server RADIUS-SRV
+ quit
+ domain default
+  authentication-scheme authen-fallback
+  authorization-scheme author-local
+  state active
+ quit
+ local-user backup@corp.net password cipher backup
+ local-user backup@corp.net service-type telnet
+ local-user backup@corp.net privilege level 3
+quit
+#
+telnet server enable
+#
+user-interface vty 0 4
+ authentication-mode aaa
+quit
+#
+return
+save
+#

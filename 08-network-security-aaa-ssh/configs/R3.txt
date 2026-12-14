@@ -1,0 +1,14 @@
+#
+system-view
+sysname R3
+#
+interface GigabitEthernet0/0/0
+ ip address 10.0.0.3 255.255.255.0
+ undo shutdown
+quit
+#
+ssh client first-time enable
+#
+return
+save
+#
